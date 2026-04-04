@@ -1,5 +1,24 @@
-import { Plugin, PluginTool } from '@conductor-plugins/shared';
-import { Conductor } from '@conductor-plugins/shared';
+// ── Inlined types (no external dependencies) ─────────────────────────────────
+
+interface PluginConfigField {
+  key: string; label: string; type: 'string' | 'password' | 'boolean' | 'select';
+  required?: boolean; secret?: boolean; service?: string; description?: string; options?: string[];
+}
+interface PluginConfigSchema { fields: PluginConfigField[]; setupInstructions?: string; }
+interface PluginTool {
+  name: string; description: string; inputSchema: Record<string, unknown>;
+  handler: (input: Record<string, unknown>) => Promise<unknown>; requiresApproval?: boolean;
+}
+interface Plugin {
+  name: string; description: string; version: string; configSchema?: PluginConfigSchema;
+  initialize(conductor: Conductor): Promise<void>; isConfigured(): boolean;
+  getTools(): PluginTool[]; getContext?(): Promise<string | null>;
+}
+interface ConfigManagerLike {
+  get<T = string>(key: string): T | undefined; set(key: string, value: unknown): Promise<void>;
+  getConfigDir(): string;
+}
+interface Conductor { getConfig(): ConfigManagerLike; }
 
 export class GitHubPlugin implements Plugin {
   name = 'github';
@@ -44,7 +63,7 @@ export class GitHubPlugin implements Plugin {
           },
           required: ['username'],
         },
-        handler: async (input: { username: string }) => {
+        handler: async (input: any) => {
           const u = await this.ghFetch(`/users/${encodeURIComponent(input.username)}`);
           return {
             login: u.login, name: u.name, bio: u.bio,
@@ -64,7 +83,7 @@ export class GitHubPlugin implements Plugin {
           },
           required: ['owner', 'repo'],
         },
-        handler: async (input: { owner: string; repo: string }) => {
+        handler: async (input: any) => {
           const r = await this.ghFetch(`/repos/${encodeURIComponent(input.owner)}/${encodeURIComponent(input.repo)}`);
           return {
             name: r.full_name, description: r.description, language: r.language,
@@ -86,7 +105,7 @@ export class GitHubPlugin implements Plugin {
           },
           required: ['username'],
         },
-        handler: async (input: { username: string; sort?: string }) => {
+        handler: async (input: any) => {
           const sort = input.sort || 'updated';
           const repos = await this.ghFetch(`/users/${encodeURIComponent(input.username)}/repos?sort=${sort}&per_page=20`);
           return repos.map((r: any) => ({
@@ -107,7 +126,7 @@ export class GitHubPlugin implements Plugin {
           },
           required: ['query'],
         },
-        handler: async (input: { query: string; language?: string }) => {
+        handler: async (input: any) => {
           let q = encodeURIComponent(input.query);
           if (input.language) q += `+language:${encodeURIComponent(input.language)}`;
           const data = await this.ghFetch(`/search/repositories?q=${q}&sort=stars&per_page=10`);

@@ -1,0 +1,8 @@
+{
+  "name": "@conductor-plugins/gitlab",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/gitlab.js",
+  "scripts": { "build": "tsc", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.0.0", "@types/node": "^20.0.0" }
+}

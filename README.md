@@ -1,50 +1,126 @@
 # conductor-plugins
 
-Official plugin registry for [Conductor](https://github.com/thealxlabs/conductor) — the AI integration hub by [TheAlxLabs](https://github.com/thealxlabs).
+> Official plugin registry for [Conductor](https://github.com/thegreatalxx/conductor) — the AI integration hub.
 
-Each folder in `plugins/` is a self-contained plugin. Install any of them in seconds:
+Install any plugin in one command:
 
 ```bash
-conductor install gmail
-conductor install github
-conductor install slack
+conductor plugins install slack
+conductor plugins install github
+conductor plugins install stripe
 ```
 
-Browse all available plugins at [conductor.thealxlabs.ca/marketplace](https://conductor.thealxlabs.ca/marketplace).
+Browse all plugins at [conductor.thealxlabs.ca/marketplace](https://conductor.thealxlabs.ca/marketplace).
 
 ---
 
-## Available Plugins
+## Available Plugins (31)
 
-| Plugin | Category | Description | Install |
-|--------|----------|-------------|---------|
-| [gmail](./plugins/gmail) | Google | Read, send, search, and label emails | `conductor install gmail` |
-| [gcal](./plugins/gcal) | Google | Create and manage calendar events | `conductor install gcal` |
-| [gdrive](./plugins/gdrive) | Google | Search, read, and upload Drive files | `conductor install gdrive` |
-| [github](./plugins/github) | Developer | Issues, PRs, repos, and code search | `conductor install github` |
-| [github-actions](./plugins/github-actions) | Developer | Trigger and monitor CI workflows | `conductor install github-actions` |
-| [notion](./plugins/notion) | Productivity | Pages, databases, and workspace search | `conductor install notion` |
-| [slack](./plugins/slack) | Messaging | Send messages and search conversations | `conductor install slack` |
-| [spotify](./plugins/spotify) | Media | Playback control and playlist management | `conductor install spotify` |
-| [vercel](./plugins/vercel) | Developer | Deployments, logs, and project management | `conductor install vercel` |
-| [n8n](./plugins/n8n) | Automation | Trigger and monitor n8n workflows | `conductor install n8n` |
-| [weather](./plugins/weather) | Utilities | Current conditions and forecasts | `conductor install weather` |
-| [x](./plugins/x) | Social | Post, search, and manage your X timeline | `conductor install x` |
-| [homekit](./plugins/homekit) | Smart Home | Control HomeKit devices via Homebridge | `conductor install homekit` |
+### Developer Tools
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [github](./plugins/github) | 5 | Repositories, user profiles, trending — public data, no token needed | `conductor plugins install github` |
+| [github-actions](./plugins/github-actions) | 16 | Trigger workflows, manage PRs, issues, releases, and notifications | `conductor plugins install github-actions` |
+| [gitlab](./plugins/gitlab) | — | Projects, issues, merge requests, and pipelines | `conductor plugins install gitlab` |
+| [vercel](./plugins/vercel) | 15 | Deployments, logs, domains, and environment variables | `conductor plugins install vercel` |
+| [linear](./plugins/linear) | — | Issues, cycles, projects, and team management | `conductor plugins install linear` |
+| [jira](./plugins/jira) | — | Issues, sprints, projects, and boards | `conductor plugins install jira` |
+| [figma](./plugins/figma) | — | Files, nodes, components, and comments | `conductor plugins install figma` |
+
+### Communication
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [slack](./plugins/slack) | 7 | Send messages, read channels, search, manage workspaces | `conductor plugins install slack` |
+| [discord](./plugins/discord) | — | Send messages, manage channels and servers | `conductor plugins install discord` |
+| [gmail](./plugins/gmail) | 8 | Read, search, send, and manage Gmail | `conductor plugins install gmail` |
+| [twilio](./plugins/twilio) | — | Send SMS, make calls, manage phone numbers | `conductor plugins install twilio` |
+| [sendgrid](./plugins/sendgrid) | — | Send transactional and marketing email | `conductor plugins install sendgrid` |
+| [x](./plugins/x) | 7 | Post tweets, search, get timelines and user info | `conductor plugins install x` |
+
+### Google Workspace
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [gcal](./plugins/gcal) | 7 | Read and manage Google Calendar events | `conductor plugins install gcal` |
+| [gdrive](./plugins/gdrive) | 8 | List, search, read, and upload files in Google Drive | `conductor plugins install gdrive` |
+| [gmail](./plugins/gmail) | 8 | Read, search, send, and manage Gmail | `conductor plugins install gmail` |
+
+### Productivity
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [notion](./plugins/notion) | 7 | Read, search, and create pages and databases | `conductor plugins install notion` |
+| [airtable](./plugins/airtable) | — | Bases, tables, records, and field management | `conductor plugins install airtable` |
+| [monday](./plugins/monday) | — | Boards, items, columns, and updates | `conductor plugins install monday` |
+| [asana](./plugins/asana) | — | Projects, tasks, teams, and workspaces | `conductor plugins install asana` |
+| [trello](./plugins/trello) | — | Boards, lists, cards, and members | `conductor plugins install trello` |
+
+### Finance & Commerce
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [stripe](./plugins/stripe) | — | Charges, customers, subscriptions, and payment intents | `conductor plugins install stripe` |
+| [shopify](./plugins/shopify) | — | Products, orders, customers, and inventory | `conductor plugins install shopify` |
+
+### AI & ML
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [openai](./plugins/openai) | — | Chat completions, embeddings, and fine-tuning | `conductor plugins install openai` |
+| [anthropic](./plugins/anthropic) | — | Claude completions and model management | `conductor plugins install anthropic` |
+
+### Analytics
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [posthog](./plugins/posthog) | — | Events, feature flags, cohorts, and insights | `conductor plugins install posthog` |
+
+### Databases
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [redis](./plugins/redis) | — | Get, set, delete, list, and pub/sub operations | `conductor plugins install redis` |
+| [supabase](./plugins/supabase) | — | Tables, auth, storage, and edge functions | `conductor plugins install supabase` |
+
+### Automation
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [n8n](./plugins/n8n) | 13 | Trigger workflows, manage executions, fire webhooks | `conductor plugins install n8n` |
+
+### Social & Entertainment
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [spotify](./plugins/spotify) | 15 | Playback control, search, playlists, and recommendations | `conductor plugins install spotify` |
+
+### Utilities
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [weather](./plugins/weather) | 3 | Current conditions and 7-day forecasts — no API key needed | `conductor plugins install weather` |
+
+### Smart Home
+
+| Plugin | Tools | Description | Install |
+|--------|-------|-------------|---------|
+| [homekit](./plugins/homekit) | 7 | Control HomeKit smart home devices via Homebridge | `conductor plugins install homekit` |
 
 ---
 
-## How Plugins Work
+## How It Works
 
-When you run `conductor install <id>`, Conductor:
+When you run `conductor plugins install <id>`, Conductor:
 
-1. Fetches the registry at `conductor.thealxlabs.ca/registry.json`
-2. Finds the plugin entry and its source path in this repo
-3. Downloads the compiled `.js` file from this repo's `main` branch
+1. Fetches the registry from `https://raw.githubusercontent.com/thegreatalxx/conductor-plugins/main/registry.json`
+2. Finds the plugin entry and its compiled asset path
+3. Downloads the `.js` file directly from this repo via GitHub's raw content URL
 4. Saves it to `~/.conductor/plugins/<id>.js`
 5. Dynamically imports it — no restart required
 
-Plugins are compiled TypeScript. The source lives in `plugins/<id>/src/`, the compiled output in `plugins/<id>/dist/`.
+Plugins are compiled TypeScript. The source lives in `plugins/<id>/src/`, the compiled output in `plugins/<id>/dist/<id>.js`. The `dist/` folders are committed so they can be downloaded without a build step.
 
 ---
 
@@ -54,17 +130,16 @@ Each plugin folder follows this layout:
 
 ```
 plugins/
-└── gmail/
-    ├── README.md          # Plugin docs, setup instructions, tool reference
+└── slack/
     ├── package.json       # Plugin metadata
     ├── tsconfig.json      # TypeScript config
     ├── src/
     │   └── index.ts       # Plugin source (implements Plugin interface)
     └── dist/
-        └── gmail.js       # Compiled output — this is what Conductor downloads
+        └── slack.js       # Compiled output — this is what Conductor downloads
 ```
 
-The compiled `dist/<id>.js` must export a class that implements the Conductor `Plugin` interface:
+The compiled `dist/<id>.js` must export a class implementing the Conductor `Plugin` interface:
 
 ```typescript
 export class MyPlugin implements Plugin {
@@ -82,36 +157,35 @@ See [docs/plugin-authoring.md](./docs/plugin-authoring.md) for the full authorin
 
 ---
 
-## Contributing a Plugin
+## Creating a Plugin
 
-We welcome community plugins. Before submitting:
+1. Scaffold with `conductor plugin-create <name>` — this generates the folder structure
+2. Implement your plugin in `src/index.ts`
+3. Build with `npm run build` inside the plugin folder
+4. Test locally: drop the compiled `dist/<id>.js` into `~/.conductor/plugins/` and run `conductor plugins list`
+5. Submit a [Plugin Submission](https://github.com/thegreatalxx/conductor-plugins/issues/new) issue with your PR
 
-- Read [docs/plugin-authoring.md](./docs/plugin-authoring.md)
-- Follow the [plugin structure](#plugin-structure) above
-- Include a complete `README.md` in your plugin folder
-- Make sure your plugin compiles cleanly with `tsc --noEmit`
-- Open a [Plugin Submission](https://github.com/thealxlabs/conductor-plugins/issues/new?template=plugin-submission.yml) issue
-
-All submitted plugins are reviewed for security and quality before being added to the registry.
+All submitted plugins are reviewed for security and code quality before being merged.
 
 ---
 
-## Reporting Issues
+## Contributing
 
-- **Bug in a plugin** → [Bug Report](https://github.com/thealxlabs/conductor-plugins/issues/new?template=bug-report.yml)
-- **Plugin request** → [Plugin Request](https://github.com/thealxlabs/conductor-plugins/issues/new?template=plugin-request.yml)
-- **Security vulnerability** → See [SECURITY.md](./SECURITY.md) — do **not** open a public issue
+- Read [docs/plugin-authoring.md](./docs/plugin-authoring.md)
+- Follow the plugin structure above
+- Make sure your plugin compiles cleanly with `tsc --noEmit`
+- Open a PR — one plugin per PR please
 
 ---
 
 ## Security
 
-This repo distributes code that runs on your machine with access to your credentials and services. We take that seriously.
+This repo distributes code that runs on your machine with access to your credentials and services.
 
 - All plugins are reviewed before being added to the registry
 - Plugins run in the same process as Conductor — they are not sandboxed
-- Credentials are stored in your local encrypted keychain, never sent to us
-- If you find a vulnerability, report it privately via [SECURITY.md](./SECURITY.md)
+- Credentials are stored in your OS keychain, never in plain text
+- Report vulnerabilities privately via [SECURITY.md](./SECURITY.md) — do **not** open a public issue
 
 ---
 
@@ -119,4 +193,4 @@ This repo distributes code that runs on your machine with access to your credent
 
 Apache 2.0 — see [LICENSE](./LICENSE).
 
-Built by [TheAlxLabs](https://github.com/thealxlabs). Not affiliated with any of the services these plugins connect to.
+Built by [TheAlxLabs](https://github.com/thegreatalxx). Not affiliated with any of the services these plugins connect to.

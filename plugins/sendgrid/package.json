@@ -1,0 +1,8 @@
+{
+  "name": "@conductor-plugins/sendgrid",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/sendgrid.js",
+  "scripts": { "build": "tsc", "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.0.0", "@types/node": "^20.0.0" }
+}

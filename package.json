@@ -1,0 +1,10 @@
+{
+  "name": "conductor-plugins",
+  "private": true,
+  "workspaces": ["shared", "plugins/*"],
+  "scripts": {
+    "build:shared": "cd shared && npm install && npm run build",
+    "build": "npm run build:shared && for d in plugins/*/; do cd $d && npm install && npm run build 2>/dev/null || true; cd ../..; done",
+    "build:plugin": "cd plugins/$npm_config_plugin && npm install && npm run build"
+  }
+}

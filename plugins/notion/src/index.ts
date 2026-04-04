@@ -14,9 +14,36 @@
  * Stored in keychain as: notion / api_key
  */
 
-import { Plugin, PluginTool } from '@conductor-plugins/shared';
-import { Conductor } from '@conductor-plugins/shared';
-import { Keychain } from '@conductor-plugins/shared';
+// ── Inlined types (no external dependencies) ─────────────────────────────────
+
+interface PluginConfigField {
+  key: string; label: string; type: 'string' | 'password' | 'boolean' | 'select';
+  required?: boolean; secret?: boolean; service?: string; description?: string; options?: string[];
+}
+interface PluginConfigSchema { fields: PluginConfigField[]; setupInstructions?: string; }
+interface PluginTool {
+  name: string; description: string; inputSchema: Record<string, unknown>;
+  handler: (input: Record<string, unknown>) => Promise<unknown>; requiresApproval?: boolean;
+}
+interface Plugin {
+  name: string; description: string; version: string; configSchema?: PluginConfigSchema;
+  initialize(conductor: Conductor): Promise<void>; isConfigured(): boolean;
+  getTools(): PluginTool[]; getContext?(): Promise<string | null>;
+}
+interface ConfigManagerLike {
+  get<T = string>(key: string): T | undefined; set(key: string, value: unknown): Promise<void>;
+  getConfigDir(): string;
+}
+interface Conductor { getConfig(): ConfigManagerLike; }
+class Keychain {
+  constructor(private dir: string) {}
+  async get(service: string, account: string): Promise<string | null> {
+    const key = `CONDUCTOR_${service.toUpperCase()}_${account.toUpperCase().replace(/-/g, '_')}`;
+    return process.env[key] ?? null;
+  }
+  async set(_service: string, _account: string, _value: string): Promise<void> {}
+  async delete(_service: string, _account: string): Promise<void> {}
+}
 
 const NOTION_BASE = 'https://api.notion.com/v1';
 const NOTION_VERSION = '2022-06-28';

@@ -1,5 +1,24 @@
-import { Plugin, PluginTool } from '@conductor-plugins/shared';
-import { Conductor } from '@conductor-plugins/shared';
+// ── Inlined types (no external dependencies) ─────────────────────────────────
+
+interface PluginConfigField {
+  key: string; label: string; type: 'string' | 'password' | 'boolean' | 'select';
+  required?: boolean; secret?: boolean; service?: string; description?: string; options?: string[];
+}
+interface PluginConfigSchema { fields: PluginConfigField[]; setupInstructions?: string; }
+interface PluginTool {
+  name: string; description: string; inputSchema: Record<string, unknown>;
+  handler: (input: Record<string, unknown>) => Promise<unknown>; requiresApproval?: boolean;
+}
+interface Plugin {
+  name: string; description: string; version: string; configSchema?: PluginConfigSchema;
+  initialize(conductor: Conductor): Promise<void>; isConfigured(): boolean;
+  getTools(): PluginTool[]; getContext?(): Promise<string | null>;
+}
+interface ConfigManagerLike {
+  get<T = string>(key: string): T | undefined; set(key: string, value: unknown): Promise<void>;
+  getConfigDir(): string;
+}
+interface Conductor { getConfig(): ConfigManagerLike; }
 
 export class WeatherPlugin implements Plugin {
   name = 'weather';
@@ -46,7 +65,7 @@ export class WeatherPlugin implements Plugin {
           },
           required: ['city'],
         },
-        handler: async (input: { city: string }) => {
+        handler: async (input: any) => {
           const geo = await this.geocode(input.city);
           const res = await fetch(
             `https://api.open-meteo.com/v1/forecast?latitude=${geo.lat}&longitude=${geo.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&temperature_unit=celsius`
@@ -73,7 +92,7 @@ export class WeatherPlugin implements Plugin {
           },
           required: ['city'],
         },
-        handler: async (input: { city: string }) => {
+        handler: async (input: any) => {
           const geo = await this.geocode(input.city);
           const res = await fetch(
             `https://api.open-meteo.com/v1/forecast?latitude=${geo.lat}&longitude=${geo.lon}&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum&temperature_unit=celsius&forecast_days=7`
