@@ -1,530 +1,7 @@
 {
   "version": "1",
-  "updatedAt": "2026-04-04T00:00:00Z",
+  "updatedAt": "2026-04-08T00:00:00Z",
   "plugins": [
-    {
-      "id": "slack",
-      "name": "Slack",
-      "description": "Send messages, read channels, search, and manage Slack workspaces",
-      "longDescription": "Full Slack integration via the Slack Web API. Send messages, read channel history, search across your workspace, list members, and add emoji reactions. Requires a Bot User OAuth Token with appropriate scopes.",
-      "category": "Communication",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 6,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/slack",
-      "asset": "plugins/slack/dist/slack.js",
-      "icon": "💬",
-      "tags": ["messaging", "team", "notifications", "slack"],
-      "tools": [
-        "slack_send_message",
-        "slack_channels",
-        "slack_read_channel",
-        "slack_search",
-        "slack_users",
-        "slack_add_reaction"
-      ],
-      "credentials": [
-        {
-          "service": "slack",
-          "key": "bot_token",
-          "label": "Bot User OAuth Token",
-          "setup": "https://api.slack.com/apps"
-        }
-      ]
-    },
-    {
-      "id": "github",
-      "name": "GitHub",
-      "description": "GitHub repositories, issues, stars, and user info (public data free, private needs token)",
-      "longDescription": "Read-focused GitHub integration. Get user profiles, repository details, list repos, and search trending repositories. Works for public data without a token; provide a PAT for private repositories.",
-      "category": "Developer Tools",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": false,
-      "toolCount": 4,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/github",
-      "asset": "plugins/github/dist/github.js",
-      "icon": "🐙",
-      "tags": ["github", "repositories", "code", "developer"],
-      "tools": [
-        "github_user",
-        "github_repo",
-        "github_repos",
-        "github_trending"
-      ],
-      "credentials": [
-        {
-          "service": "github",
-          "key": "token",
-          "label": "GitHub Personal Access Token (optional for public data)",
-          "setup": "https://github.com/settings/tokens"
-        }
-      ]
-    },
-    {
-      "id": "github_actions",
-      "name": "GitHub Actions",
-      "description": "GitHub CI/CD, PRs, issues, releases, and notifications — full write access",
-      "longDescription": "Full GitHub authenticated integration. Trigger and monitor workflow runs, manage pull requests (create, merge, review), handle issues, create releases, check notifications, and search code across repos. Requires a PAT with repo and workflow scopes.",
-      "category": "Developer Tools",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 15,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/github-actions",
-      "asset": "plugins/github-actions/dist/github-actions.js",
-      "icon": "⚙️",
-      "tags": ["github", "ci-cd", "actions", "pull-requests", "issues", "developer"],
-      "tools": [
-        "gh_my_repos",
-        "gh_workflow_runs",
-        "gh_run_status",
-        "gh_trigger_workflow",
-        "gh_cancel_run",
-        "gh_list_prs",
-        "gh_create_pr",
-        "gh_merge_pr",
-        "gh_list_issues",
-        "gh_create_issue",
-        "gh_comment",
-        "gh_releases",
-        "gh_create_release",
-        "gh_notifications",
-        "gh_code_search"
-      ],
-      "credentials": [
-        {
-          "service": "github",
-          "key": "token",
-          "label": "GitHub Personal Access Token (repo, workflow scopes)",
-          "setup": "https://github.com/settings/tokens"
-        }
-      ]
-    },
-    {
-      "id": "gcal",
-      "name": "Google Calendar",
-      "description": "Read and manage Google Calendar events — requires Google OAuth",
-      "longDescription": "Full Google Calendar integration. List calendars, browse events, get event details, create new events with attendees, update existing events, and delete events. Requires a Google OAuth access token.",
-      "category": "Productivity",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 6,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/gcal",
-      "asset": "plugins/gcal/dist/gcal.js",
-      "icon": "📅",
-      "tags": ["calendar", "google", "events", "scheduling"],
-      "tools": [
-        "gcal_list_calendars",
-        "gcal_list_events",
-        "gcal_get_event",
-        "gcal_create_event",
-        "gcal_update_event",
-        "gcal_delete_event"
-      ],
-      "credentials": [
-        {
-          "service": "google",
-          "key": "access_token",
-          "label": "Google OAuth Access Token",
-          "setup": "https://console.cloud.google.com/apis/credentials"
-        }
-      ]
-    },
-    {
-      "id": "gdrive",
-      "name": "Google Drive",
-      "description": "List, search, read, and upload files in Google Drive — requires Google OAuth",
-      "longDescription": "Full Google Drive integration. Browse files and folders, search by name or Drive query syntax, read text file contents (including Google Docs/Sheets), create folders, upload text files, and delete files. Requires a Google OAuth access token.",
-      "category": "Productivity",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 7,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/gdrive",
-      "asset": "plugins/gdrive/dist/gdrive.js",
-      "icon": "📁",
-      "tags": ["google", "drive", "files", "storage", "documents"],
-      "tools": [
-        "gdrive_list",
-        "gdrive_search",
-        "gdrive_get",
-        "gdrive_read",
-        "gdrive_create_folder",
-        "gdrive_upload_text",
-        "gdrive_delete"
-      ],
-      "credentials": [
-        {
-          "service": "google",
-          "key": "access_token",
-          "label": "Google OAuth Access Token",
-          "setup": "https://console.cloud.google.com/apis/credentials"
-        }
-      ]
-    },
-    {
-      "id": "gmail",
-      "name": "Gmail",
-      "description": "Read, search, send, and manage Gmail — requires Google OAuth",
-      "longDescription": "Full Gmail integration. List inbox, read messages, search with Gmail operators, send emails, reply to threads, mark messages as read/unread, and trash messages. Requires a Google OAuth access token with Gmail scopes.",
-      "category": "Communication",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 7,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/gmail",
-      "asset": "plugins/gmail/dist/gmail.js",
-      "icon": "📧",
-      "tags": ["gmail", "google", "email", "communication"],
-      "tools": [
-        "gmail_list",
-        "gmail_read",
-        "gmail_search",
-        "gmail_send",
-        "gmail_reply",
-        "gmail_mark_read",
-        "gmail_trash"
-      ],
-      "credentials": [
-        {
-          "service": "google",
-          "key": "access_token",
-          "label": "Google OAuth Access Token",
-          "setup": "https://console.cloud.google.com/apis/credentials"
-        }
-      ]
-    },
-    {
-      "id": "homekit",
-      "name": "HomeKit",
-      "description": "Control HomeKit smart home devices via Homebridge",
-      "longDescription": "Control your HomeKit smart home devices through the Homebridge UI REST API. List all accessories, get device status, set characteristics (on/off, brightness, temperature, etc.), toggle devices by name, and get room layout. Requires a running Homebridge instance.",
-      "category": "Smart Home",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 6,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/homekit",
-      "asset": "plugins/homekit/dist/homekit.js",
-      "icon": "🏠",
-      "tags": ["homekit", "smart-home", "iot", "homebridge", "automation"],
-      "tools": [
-        "homekit_status",
-        "homekit_accessories",
-        "homekit_get_accessory",
-        "homekit_set",
-        "homekit_toggle",
-        "homekit_rooms"
-      ],
-      "credentials": [
-        {
-          "service": "homekit",
-          "key": "base_url",
-          "label": "Homebridge URL (e.g. http://homebridge.local:8581)",
-          "setup": "https://homebridge.io"
-        },
-        {
-          "service": "homekit",
-          "key": "username",
-          "label": "Homebridge Username",
-          "setup": "https://homebridge.io"
-        },
-        {
-          "service": "homekit",
-          "key": "password",
-          "label": "Homebridge Password",
-          "setup": "https://homebridge.io"
-        }
-      ]
-    },
-    {
-      "id": "n8n",
-      "name": "n8n",
-      "description": "Trigger and manage n8n workflows, inspect executions, fire webhooks",
-      "longDescription": "Full n8n automation platform integration. List and activate/deactivate workflows, trigger executions (including webhook-based), inspect execution results, retry failures, manage credentials (names only), organize with tags, and check instance health. Works with self-hosted and n8n Cloud.",
-      "category": "Automation",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 12,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/n8n",
-      "asset": "plugins/n8n/dist/n8n.js",
-      "icon": "🔄",
-      "tags": ["n8n", "automation", "workflows", "webhooks"],
-      "tools": [
-        "n8n_workflows",
-        "n8n_workflow",
-        "n8n_activate",
-        "n8n_trigger",
-        "n8n_webhook",
-        "n8n_executions",
-        "n8n_execution",
-        "n8n_retry",
-        "n8n_delete_execution",
-        "n8n_credentials",
-        "n8n_tags",
-        "n8n_health"
-      ],
-      "credentials": [
-        {
-          "service": "n8n",
-          "key": "api_key",
-          "label": "n8n API Key",
-          "setup": "https://docs.n8n.io/api/authentication/"
-        },
-        {
-          "service": "n8n",
-          "key": "base_url",
-          "label": "n8n Instance URL (e.g. https://n8n.yourdomain.com)",
-          "setup": "https://docs.n8n.io"
-        }
-      ]
-    },
-    {
-      "id": "notion",
-      "name": "Notion",
-      "description": "Read, search, and create Notion pages and databases",
-      "longDescription": "Full Notion integration. Search pages and databases, get page metadata, read page content as formatted text, create new pages (in page or database parents), append content to existing pages, and query database entries with filters. Requires a Notion Internal Integration token.",
-      "category": "Productivity",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 6,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/notion",
-      "asset": "plugins/notion/dist/notion.js",
-      "icon": "📝",
-      "tags": ["notion", "notes", "documents", "database", "productivity"],
-      "tools": [
-        "notion_search",
-        "notion_get_page",
-        "notion_read_page",
-        "notion_create_page",
-        "notion_append_to_page",
-        "notion_query_database"
-      ],
-      "credentials": [
-        {
-          "service": "notion",
-          "key": "api_key",
-          "label": "Notion Internal Integration Token (starts with ntn_)",
-          "setup": "https://www.notion.so/my-integrations"
-        }
-      ]
-    },
-    {
-      "id": "spotify",
-      "name": "Spotify",
-      "description": "Full Spotify control — playback, search, playlists, queue, recommendations",
-      "longDescription": "Complete Spotify integration. Get currently playing track, search for tracks/albums/artists/playlists, control playback (play/pause/skip/volume/shuffle), manage queue, browse your playlists, get top tracks and artists, get personalized recommendations, and list available devices. Requires Spotify OAuth.",
-      "category": "Entertainment",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 14,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/spotify",
-      "asset": "plugins/spotify/dist/spotify.js",
-      "icon": "🎵",
-      "tags": ["spotify", "music", "playback", "entertainment"],
-      "tools": [
-        "spotify_now_playing",
-        "spotify_search",
-        "spotify_play",
-        "spotify_pause",
-        "spotify_skip",
-        "spotify_volume",
-        "spotify_queue",
-        "spotify_playlists",
-        "spotify_playlist_tracks",
-        "spotify_top_tracks",
-        "spotify_recommendations",
-        "spotify_devices",
-        "spotify_shuffle",
-        "spotify_recently_played"
-      ],
-      "credentials": [
-        {
-          "service": "spotify",
-          "key": "client_id",
-          "label": "Spotify Client ID",
-          "setup": "https://developer.spotify.com/dashboard"
-        },
-        {
-          "service": "spotify",
-          "key": "client_secret",
-          "label": "Spotify Client Secret",
-          "setup": "https://developer.spotify.com/dashboard"
-        }
-      ]
-    },
-    {
-      "id": "vercel",
-      "name": "Vercel",
-      "description": "Manage Vercel deployments, projects, domains, and environment variables",
-      "longDescription": "Full Vercel project and deployment management. List projects, inspect deployments, redeploy or cancel builds, stream build logs, manage environment variables (add/list/delete), manage custom domains, get account/team info, and switch team scope. Requires a Vercel API token.",
-      "category": "Developer Tools",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 14,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/vercel",
-      "asset": "plugins/vercel/dist/vercel.js",
-      "icon": "▲",
-      "tags": ["vercel", "deployments", "hosting", "developer", "ci-cd"],
-      "tools": [
-        "vercel_projects",
-        "vercel_project",
-        "vercel_deployments",
-        "vercel_deployment",
-        "vercel_redeploy",
-        "vercel_cancel",
-        "vercel_logs",
-        "vercel_env_list",
-        "vercel_env_add",
-        "vercel_env_delete",
-        "vercel_domains",
-        "vercel_add_domain",
-        "vercel_team_info",
-        "vercel_set_team"
-      ],
-      "credentials": [
-        {
-          "service": "vercel",
-          "key": "token",
-          "label": "Vercel API Token",
-          "setup": "https://vercel.com/account/tokens"
-        }
-      ]
-    },
-    {
-      "id": "weather",
-      "name": "Weather",
-      "description": "Current weather and forecasts — powered by Open-Meteo, no API key needed",
-      "longDescription": "Free weather data powered by Open-Meteo. Get current conditions (temperature, humidity, wind speed, weather description) and 7-day forecasts for any city worldwide. No API key or account required.",
-      "category": "Utilities",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": false,
-      "toolCount": 2,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/weather",
-      "asset": "plugins/weather/dist/weather.js",
-      "icon": "🌤️",
-      "tags": ["weather", "forecast", "free", "utilities"],
-      "tools": [
-        "weather_current",
-        "weather_forecast"
-      ],
-      "credentials": []
-    },
-    {
-      "id": "x",
-      "name": "X (Twitter)",
-      "description": "Post tweets, search X, get timelines and user info — requires X API credentials",
-      "longDescription": "Full X (Twitter) integration via X API v2. Search recent tweets, get user profiles, fetch timelines, post new tweets, delete tweets, and like tweets. Read operations require a Bearer Token; write operations additionally require OAuth 1.0a credentials.",
-      "category": "Communication",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 6,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/x",
-      "asset": "plugins/x/dist/x.js",
-      "icon": "𝕏",
-      "tags": ["twitter", "x", "social-media", "tweets"],
-      "tools": [
-        "x_search",
-        "x_get_user",
-        "x_get_timeline",
-        "x_post_tweet",
-        "x_delete_tweet",
-        "x_like_tweet"
-      ],
-      "credentials": [
-        {
-          "service": "x",
-          "key": "bearer_token",
-          "label": "X Bearer Token (for read access)",
-          "setup": "https://developer.x.com"
-        },
-        {
-          "service": "x",
-          "key": "api_key",
-          "label": "X API Key (for write access)",
-          "setup": "https://developer.x.com"
-        },
-        {
-          "service": "x",
-          "key": "api_secret",
-          "label": "X API Secret (for write access)",
-          "setup": "https://developer.x.com"
-        },
-        {
-          "service": "x",
-          "key": "access_token",
-          "label": "X Access Token (for write access)",
-          "setup": "https://developer.x.com"
-        },
-        {
-          "service": "x",
-          "key": "access_secret",
-          "label": "X Access Secret (for write access)",
-          "setup": "https://developer.x.com"
-        }
-      ]
-    },
-    {
-      "id": "linear",
-      "name": "Linear",
-      "description": "Issues, cycles, projects, and team management for Linear",
-      "longDescription": "Full Linear integration. Manage issues, cycles, and projects. Create and update issues, search across your workspace, get team and project overviews. Requires a Linear API key.",
-      "category": "Developer Tools",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 8,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/linear",
-      "asset": "plugins/linear/dist/linear.js",
-      "icon": "📋",
-      "tags": ["linear", "issues", "project-management", "developer"],
-      "tools": [],
-      "credentials": [
-        {
-          "service": "linear",
-          "key": "api_key",
-          "label": "Linear API Key",
-          "setup": "https://linear.app/settings/api"
-        }
-      ]
-    },
     {
       "id": "discord",
       "name": "Discord",
@@ -578,70 +55,6 @@
       ]
     },
     {
-      "id": "stripe",
-      "name": "Stripe",
-      "description": "Charges, customers, subscriptions, and payment intents via Stripe",
-      "longDescription": "Full Stripe integration. List and retrieve customers, charges, subscriptions, and payment intents. Create charges, manage subscription plans, issue refunds, and inspect webhook events. Requires a Stripe secret key.",
-      "category": "Finance & Commerce",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 10,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/stripe",
-      "asset": "plugins/stripe/dist/stripe.js",
-      "icon": "💳",
-      "tags": ["stripe", "payments", "billing", "finance"],
-      "tools": [],
-      "credentials": [
-        {
-          "service": "stripe",
-          "key": "secret_key",
-          "label": "Stripe Secret Key (sk_live_... or sk_test_...)",
-          "setup": "https://dashboard.stripe.com/apikeys"
-        }
-      ]
-    },
-    {
-      "id": "jira",
-      "name": "Jira",
-      "description": "Issues, sprints, projects, and boards via Jira Cloud",
-      "longDescription": "Full Jira Cloud integration. Search issues with JQL, create and update issues, manage sprints and boards, get project details, transition issue status, and add comments. Requires Jira Cloud API credentials.",
-      "category": "Developer Tools",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 8,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/jira",
-      "asset": "plugins/jira/dist/jira.js",
-      "icon": "🔵",
-      "tags": ["jira", "issues", "project-management", "atlassian", "developer"],
-      "tools": [],
-      "credentials": [
-        {
-          "service": "jira",
-          "key": "email",
-          "label": "Jira Account Email",
-          "setup": "https://id.atlassian.com/manage-profile/security/api-tokens"
-        },
-        {
-          "service": "jira",
-          "key": "api_token",
-          "label": "Jira API Token",
-          "setup": "https://id.atlassian.com/manage-profile/security/api-tokens"
-        },
-        {
-          "service": "jira",
-          "key": "base_url",
-          "label": "Jira Cloud URL (e.g. https://yourorg.atlassian.net)",
-          "setup": "https://id.atlassian.com/manage-profile/security/api-tokens"
-        }
-      ]
-    },
-    {
       "id": "figma",
       "name": "Figma",
       "description": "Files, nodes, components, and comments via the Figma API",
@@ -668,92 +81,106 @@
       ]
     },
     {
-      "id": "shopify",
-      "name": "Shopify",
-      "description": "Products, orders, customers, and inventory via the Shopify Admin API",
-      "longDescription": "Full Shopify Admin API integration. List and search products and variants, manage orders and fulfillments, look up customer records, check inventory levels, and retrieve store metafields. Requires a Shopify Admin API access token.",
-      "category": "Finance & Commerce",
+      "id": "gitlab",
+      "name": "GitLab",
+      "description": "Projects, issues, merge requests, and CI/CD pipelines via GitLab",
+      "longDescription": "Full GitLab integration. List and search projects, manage issues and merge requests, trigger and monitor CI/CD pipelines, get job logs, manage branches and tags, and handle repository files. Requires a GitLab Personal Access Token.",
+      "category": "Developer Tools",
       "author": "TheAlxLabs",
       "version": "1.0.0",
       "requiresConfig": true,
-      "toolCount": 10,
+      "toolCount": 12,
       "source": "community",
       "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/shopify",
-      "asset": "plugins/shopify/dist/shopify.js",
-      "icon": "🛍️",
-      "tags": ["shopify", "ecommerce", "orders", "products", "finance"],
+      "path": "plugins/gitlab",
+      "asset": "plugins/gitlab/dist/gitlab.js",
+      "icon": "🦊",
+      "tags": ["gitlab", "git", "ci-cd", "developer"],
       "tools": [],
       "credentials": [
         {
-          "service": "shopify",
-          "key": "access_token",
-          "label": "Shopify Admin API Access Token",
-          "setup": "https://shopify.dev/docs/apps/auth/admin-app-access-tokens"
-        },
-        {
-          "service": "shopify",
-          "key": "shop_domain",
-          "label": "Shopify Store Domain (e.g. your-store.myshopify.com)",
-          "setup": "https://shopify.dev/docs/apps/auth/admin-app-access-tokens"
+          "service": "gitlab",
+          "key": "token",
+          "label": "GitLab Personal Access Token",
+          "setup": "https://gitlab.com/-/user_settings/personal_access_tokens"
         }
       ]
     },
     {
-      "id": "twilio",
-      "name": "Twilio",
-      "description": "Send SMS, make calls, and manage phone numbers via Twilio",
-      "longDescription": "Full Twilio integration. Send SMS and MMS messages, initiate outbound calls, look up phone numbers, list message history, and check account balance. Requires a Twilio Account SID and Auth Token.",
-      "category": "Communication",
+      "id": "monday",
+      "name": "Monday.com",
+      "description": "Boards, items, columns, and updates via the Monday.com API",
+      "longDescription": "Full Monday.com integration. List and search boards, create and update items, manage column values, add updates and comments, archive items, and subscribe to board changes. Requires a Monday.com API token.",
+      "category": "Productivity",
       "author": "TheAlxLabs",
       "version": "1.0.0",
       "requiresConfig": true,
-      "toolCount": 6,
+      "toolCount": 8,
       "source": "community",
       "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/twilio",
-      "asset": "plugins/twilio/dist/twilio.js",
-      "icon": "📱",
-      "tags": ["twilio", "sms", "voice", "communication"],
+      "path": "plugins/monday",
+      "asset": "plugins/monday/dist/monday.js",
+      "icon": "📌",
+      "tags": ["monday", "project-management", "productivity", "tasks"],
       "tools": [],
       "credentials": [
         {
-          "service": "twilio",
-          "key": "account_sid",
-          "label": "Twilio Account SID",
-          "setup": "https://console.twilio.com"
-        },
-        {
-          "service": "twilio",
-          "key": "auth_token",
-          "label": "Twilio Auth Token",
-          "setup": "https://console.twilio.com"
+          "service": "monday",
+          "key": "api_token",
+          "label": "Monday.com API Token",
+          "setup": "https://monday.com/settings/api"
         }
       ]
     },
     {
-      "id": "sendgrid",
-      "name": "SendGrid",
-      "description": "Send transactional and marketing email via SendGrid",
-      "longDescription": "Full SendGrid integration. Send single and bulk emails, use dynamic templates, manage contacts and lists, check email statistics, and validate email addresses. Requires a SendGrid API key.",
-      "category": "Communication",
+      "id": "openai",
+      "name": "OpenAI",
+      "description": "Chat completions, embeddings, image generation, and fine-tuning via OpenAI",
+      "longDescription": "Full OpenAI API integration. Create chat completions, generate embeddings, produce images with DALL-E, transcribe audio with Whisper, manage fine-tuning jobs, and list available models. Requires an OpenAI API key.",
+      "category": "AI & ML",
       "author": "TheAlxLabs",
       "version": "1.0.0",
       "requiresConfig": true,
-      "toolCount": 6,
+      "toolCount": 8,
       "source": "community",
       "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/sendgrid",
-      "asset": "plugins/sendgrid/dist/sendgrid.js",
-      "icon": "✉️",
-      "tags": ["sendgrid", "email", "marketing", "communication"],
+      "path": "plugins/openai",
+      "asset": "plugins/openai/dist/openai.js",
+      "icon": "🤖",
+      "tags": ["openai", "ai", "gpt", "llm", "embeddings"],
       "tools": [],
       "credentials": [
         {
-          "service": "sendgrid",
+          "service": "openai",
           "key": "api_key",
-          "label": "SendGrid API Key",
-          "setup": "https://app.sendgrid.com/settings/api_keys"
+          "label": "OpenAI API Key",
+          "setup": "https://platform.openai.com/api-keys"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "description": "Claude completions and model management via the Anthropic API",
+      "longDescription": "Full Anthropic API integration. Create Claude completions with streaming support, list available models, manage system prompts, and inspect token usage. Requires an Anthropic API key.",
+      "category": "AI & ML",
+      "author": "TheAlxLabs",
+      "version": "1.0.0",
+      "requiresConfig": true,
+      "toolCount": 4,
+      "source": "community",
+      "repo": "thegreatalxx/conductor-plugins",
+      "path": "plugins/anthropic",
+      "asset": "plugins/anthropic/dist/anthropic.js",
+      "icon": "🧠",
+      "tags": ["anthropic", "claude", "ai", "llm"],
+      "tools": [],
+      "credentials": [
+        {
+          "service": "anthropic",
+          "key": "api_key",
+          "label": "Anthropic API Key",
+          "setup": "https://console.anthropic.com/settings/keys"
         }
       ]
     },
@@ -848,106 +275,92 @@
       ]
     },
     {
-      "id": "openai",
-      "name": "OpenAI",
-      "description": "Chat completions, embeddings, image generation, and fine-tuning via OpenAI",
-      "longDescription": "Full OpenAI API integration. Create chat completions, generate embeddings, produce images with DALL-E, transcribe audio with Whisper, manage fine-tuning jobs, and list available models. Requires an OpenAI API key.",
-      "category": "AI & ML",
+      "id": "shopify",
+      "name": "Shopify",
+      "description": "Products, orders, customers, and inventory via the Shopify Admin API",
+      "longDescription": "Full Shopify Admin API integration. List and search products and variants, manage orders and fulfillments, look up customer records, check inventory levels, and retrieve store metafields. Requires a Shopify Admin API access token.",
+      "category": "Finance & Commerce",
       "author": "TheAlxLabs",
       "version": "1.0.0",
       "requiresConfig": true,
-      "toolCount": 8,
+      "toolCount": 10,
       "source": "community",
       "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/openai",
-      "asset": "plugins/openai/dist/openai.js",
-      "icon": "🤖",
-      "tags": ["openai", "ai", "gpt", "llm", "embeddings"],
+      "path": "plugins/shopify",
+      "asset": "plugins/shopify/dist/shopify.js",
+      "icon": "🛍️",
+      "tags": ["shopify", "ecommerce", "orders", "products", "finance"],
       "tools": [],
       "credentials": [
         {
-          "service": "openai",
+          "service": "shopify",
+          "key": "access_token",
+          "label": "Shopify Admin API Access Token",
+          "setup": "https://shopify.dev/docs/apps/auth/admin-app-access-tokens"
+        },
+        {
+          "service": "shopify",
+          "key": "shop_domain",
+          "label": "Shopify Store Domain (e.g. your-store.myshopify.com)",
+          "setup": "https://shopify.dev/docs/apps/auth/admin-app-access-tokens"
+        }
+      ]
+    },
+    {
+      "id": "twilio",
+      "name": "Twilio",
+      "description": "Send SMS, make calls, and manage phone numbers via Twilio",
+      "longDescription": "Full Twilio integration. Send SMS and MMS messages, initiate outbound calls, look up phone numbers, list message history, and check account balance. Requires a Twilio Account SID and Auth Token.",
+      "category": "Communication",
+      "author": "TheAlxLabs",
+      "version": "1.0.0",
+      "requiresConfig": true,
+      "toolCount": 6,
+      "source": "community",
+      "repo": "thegreatalxx/conductor-plugins",
+      "path": "plugins/twilio",
+      "asset": "plugins/twilio/dist/twilio.js",
+      "icon": "📱",
+      "tags": ["twilio", "sms", "voice", "communication"],
+      "tools": [],
+      "credentials": [
+        {
+          "service": "twilio",
+          "key": "account_sid",
+          "label": "Twilio Account SID",
+          "setup": "https://console.twilio.com"
+        },
+        {
+          "service": "twilio",
+          "key": "auth_token",
+          "label": "Twilio Auth Token",
+          "setup": "https://console.twilio.com"
+        }
+      ]
+    },
+    {
+      "id": "sendgrid",
+      "name": "SendGrid",
+      "description": "Send transactional and marketing email via SendGrid",
+      "longDescription": "Full SendGrid integration. Send single and bulk emails, use dynamic templates, manage contacts and lists, check email statistics, and validate email addresses. Requires a SendGrid API key.",
+      "category": "Communication",
+      "author": "TheAlxLabs",
+      "version": "1.0.0",
+      "requiresConfig": true,
+      "toolCount": 6,
+      "source": "community",
+      "repo": "thegreatalxx/conductor-plugins",
+      "path": "plugins/sendgrid",
+      "asset": "plugins/sendgrid/dist/sendgrid.js",
+      "icon": "✉️",
+      "tags": ["sendgrid", "email", "marketing", "communication"],
+      "tools": [],
+      "credentials": [
+        {
+          "service": "sendgrid",
           "key": "api_key",
-          "label": "OpenAI API Key",
-          "setup": "https://platform.openai.com/api-keys"
-        }
-      ]
-    },
-    {
-      "id": "anthropic",
-      "name": "Anthropic",
-      "description": "Claude completions and model management via the Anthropic API",
-      "longDescription": "Full Anthropic API integration. Create Claude completions with streaming support, list available models, manage system prompts, and inspect token usage. Requires an Anthropic API key.",
-      "category": "AI & ML",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 4,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/anthropic",
-      "asset": "plugins/anthropic/dist/anthropic.js",
-      "icon": "🧠",
-      "tags": ["anthropic", "claude", "ai", "llm"],
-      "tools": [],
-      "credentials": [
-        {
-          "service": "anthropic",
-          "key": "api_key",
-          "label": "Anthropic API Key",
-          "setup": "https://console.anthropic.com/settings/keys"
-        }
-      ]
-    },
-    {
-      "id": "gitlab",
-      "name": "GitLab",
-      "description": "Projects, issues, merge requests, and CI/CD pipelines via GitLab",
-      "longDescription": "Full GitLab integration. List and search projects, manage issues and merge requests, trigger and monitor CI/CD pipelines, get job logs, manage branches and tags, and handle repository files. Requires a GitLab Personal Access Token.",
-      "category": "Developer Tools",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 12,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/gitlab",
-      "asset": "plugins/gitlab/dist/gitlab.js",
-      "icon": "🦊",
-      "tags": ["gitlab", "git", "ci-cd", "developer"],
-      "tools": [],
-      "credentials": [
-        {
-          "service": "gitlab",
-          "key": "token",
-          "label": "GitLab Personal Access Token",
-          "setup": "https://gitlab.com/-/user_settings/personal_access_tokens"
-        }
-      ]
-    },
-    {
-      "id": "monday",
-      "name": "Monday.com",
-      "description": "Boards, items, columns, and updates via the Monday.com API",
-      "longDescription": "Full Monday.com integration. List and search boards, create and update items, manage column values, add updates and comments, archive items, and subscribe to board changes. Requires a Monday.com API token.",
-      "category": "Productivity",
-      "author": "TheAlxLabs",
-      "version": "1.0.0",
-      "requiresConfig": true,
-      "toolCount": 8,
-      "source": "community",
-      "repo": "thegreatalxx/conductor-plugins",
-      "path": "plugins/monday",
-      "asset": "plugins/monday/dist/monday.js",
-      "icon": "📌",
-      "tags": ["monday", "project-management", "productivity", "tasks"],
-      "tools": [],
-      "credentials": [
-        {
-          "service": "monday",
-          "key": "api_token",
-          "label": "Monday.com API Token",
-          "setup": "https://monday.com/settings/api"
+          "label": "SendGrid API Key",
+          "setup": "https://app.sendgrid.com/settings/api_keys"
         }
       ]
     },
